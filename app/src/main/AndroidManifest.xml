@@ -35,7 +35,7 @@
         <activity android:name=".Adapter51Activity" />
 
         <!-- Задание 6 — Урок 52 -->
-        <activity android:name=".Adapter52Activity" />
+        <activity android:name=".DB52" />
 
         <!-- Задание 7 — Урок 53 -->
         <activity android:name=".Adapter53Activity" />

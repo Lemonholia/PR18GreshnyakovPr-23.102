@@ -2,7 +2,6 @@ package com.example.pr18greshnyakovpr_23102;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import androidx.appcompat.app.AppCompatActivity;
@@ -26,7 +25,7 @@ public class MainActivity extends AppCompatActivity {
         Class<?>[] activities = {
                 Adapter48Activity.class, Adapter49Activity.class,
                 Adapter50Activity.class, Adapter51Activity.class,
-                Adapter52Activity.class, Adapter53Activity.class,
+                DB52.class, Adapter53Activity.class,
                 Adapter54Activity.class
         };
 
