@@ -6,6 +6,7 @@ import android.view.View;
 import android.widget.ListView;
 import android.widget.ProgressBar;
 import android.widget.SimpleAdapter;
+import androidx.core.content.ContextCompat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -43,25 +44,28 @@ public class Adapter50Activity extends Activity {
     }
 
     class MyViewBinder implements SimpleAdapter.ViewBinder {
-        int red = getResources().getColor(R.color.Red);
-        int orange = getResources().getColor(R.color.Orange);
-        int green = getResources().getColor(R.color.Green);
 
         @Override
         public boolean setViewValue(View view, Object data, String textRepresentation) {
-            int i;
-            switch (view.getId()) {
-                case R.id.llLoad:
-                    i = ((Integer) data);
-                    if (i < 40) view.setBackgroundColor(green);
-                    else if (i < 70) view.setBackgroundColor(orange);
-                    else view.setBackgroundColor(red);
-                    return true;
-                case R.id.pbLoad:
-                    i = ((Integer) data);
-                    ((ProgressBar) view).setProgress(i);
-                    return true;
+            int value = (Integer) data;
+
+            if (view.getId() == R.id.llLoad) {
+                // Устанавливаем цвет фона в зависимости от загрузки
+                if (value < 40) {
+                    view.setBackgroundColor(ContextCompat.getColor(Adapter50Activity.this, R.color.Green));
+                } else if (value < 70) {
+                    view.setBackgroundColor(ContextCompat.getColor(Adapter50Activity.this, R.color.Orange));
+                } else {
+                    view.setBackgroundColor(ContextCompat.getColor(Adapter50Activity.this, R.color.Red));
+                }
+                return true;
+
+            } else if (view.getId() == R.id.pbLoad) {
+                // Устанавливаем прогресс
+                ((ProgressBar) view).setProgress(value);
+                return true;
             }
+
             return false;
         }
     }
