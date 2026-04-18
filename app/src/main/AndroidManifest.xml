@@ -11,15 +11,38 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.PR18GreshnyakovPr23102">
+
+        <!-- Главная активность (меню заданий) -->
         <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Задание 2 — Урок 48 -->
+        <activity android:name=".Adapter48Activity" />
+
+        <!-- Задание 3 — Урок 49 -->
+        <activity android:name=".Adapter49Activity" />
+
+        <!-- Задание 4 — Урок 50 -->
+        <activity android:name=".Adapter50Activity" />
+
+        <!-- Задание 5 — Урок 51 -->
+        <activity android:name=".Adapter51Activity" />
+
+        <!-- Задание 6 — Урок 52 -->
+        <activity android:name=".Adapter52Activity" />
+
+        <!-- Задание 7 — Урок 53 -->
+        <activity android:name=".Adapter53Activity" />
+
+        <!-- Задание 8 — Урок 54 -->
+        <activity android:name=".Adapter54Activity" />
+
     </application>
 
 </manifest>
