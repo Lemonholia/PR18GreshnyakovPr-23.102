@@ -8,7 +8,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 
 public class DB52 {
     private static final String DB_NAME = "mydb";
-    private static final int DB_VERSION = 1;
+    private static final int DB_VERSION = 10;          // ← увеличили версию
     private static final String DB_TABLE = "mytab";
 
     public static final String COLUMN_ID = "_id";
@@ -19,7 +19,9 @@ public class DB52 {
     private DBHelper mDBHelper;
     private SQLiteDatabase mDB;
 
-    public DB52(Context ctx) { mCtx = ctx; }
+    public DB52(Context ctx) {
+        mCtx = ctx;
+    }
 
     public void open() {
         mDBHelper = new DBHelper(mCtx, DB_NAME, null, DB_VERSION);
@@ -52,11 +54,15 @@ public class DB52 {
 
         @Override
         public void onCreate(SQLiteDatabase db) {
-            db.execSQL("create table " + DB_TABLE + "(" + COLUMN_ID + " integer primary key autoincrement, "
-                    + COLUMN_IMG + " integer, " + COLUMN_TXT + " text);");
+            // Полностью переписываем таблицу
+            db.execSQL("CREATE TABLE IF NOT EXISTS " + DB_TABLE + " (" +
+                    COLUMN_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                    COLUMN_IMG + " INTEGER, " +
+                    COLUMN_TXT + " TEXT);");
 
-            ContentValues cv = new ContentValues();
-            for (int i = 1; i < 5; i++) {
+            // Добавляем начальные данные
+            for (int i = 1; i <= 5; i++) {
+                ContentValues cv = new ContentValues();
                 cv.put(COLUMN_TXT, "sometext " + i);
                 cv.put(COLUMN_IMG, R.mipmap.ic_launcher);
                 db.insert(DB_TABLE, null, cv);
@@ -64,6 +70,9 @@ public class DB52 {
         }
 
         @Override
-        public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {}
+        public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+            db.execSQL("DROP TABLE IF EXISTS " + DB_TABLE);
+            onCreate(db);
+        }
     }
 }
